@@ -7,12 +7,17 @@ on:
     branches: [ "main" ]
 
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Run tests
+      run: npm test
+
     - name: Build the Docker image
-  run: docker build . --file Dockerfile --tag lucky-number-service:latest
+      run: docker build . --file Dockerfile --tag lucky-number-service:latest
